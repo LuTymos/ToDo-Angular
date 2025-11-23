@@ -1,0 +1,44 @@
+<div class="max-w-xl mx-auto bg-white shadow-md rounded p-6">
+  <h2 class="text-2xl font-bold mb-4">
+    {{ isEdit() ? 'Editar Tarefa' : 'Nova Tarefa' }}
+  </h2>
+
+  <form (ngSubmit)="save()" class="space-y-4">
+    <!-- TÍTULO -->
+    <div>
+      <label class="block text-sm font-semibold mb-1">Título</label>
+      <input
+        type="text"
+        [(ngModel)]="todo.titulo"
+        name="titulo"
+        required
+        class="w-full px-3 py-2 border rounded focus:outline-none focus:ring focus:ring-blue-300"
+      />
+    </div>
+
+    <!-- DESCRIÇÃO -->
+    <div>
+      <label class="block text-sm font-semibold mb-1">Descrição</label>
+      <textarea
+        [(ngModel)]="todo.descricao"
+        name="descricao"
+        rows="3"
+        class="w-full px-3 py-2 border rounded focus:outline-none focus:ring focus:ring-blue-300"
+      ></textarea>
+    </div>
+
+    <!-- STATUS (apenas ao editar) -->
+    <div *ngIf="isEdit()" class="flex items-center gap-3">
+      <input type="checkbox" [(ngModel)]="todo.concluida" name="concluida" class="h-4 w-4" />
+      <label>Concluída?</label>
+    </div>
+
+    <!-- BOTÃO -->
+    <button
+      type="submit"
+      class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded font-semibold"
+    >
+      {{ isEdit() ? 'Salvar Alterações' : 'Criar Tarefa' }}
+    </button>
+  </form>
+</div>
